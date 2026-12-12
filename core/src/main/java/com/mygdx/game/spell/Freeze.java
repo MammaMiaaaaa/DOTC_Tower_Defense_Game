@@ -46,7 +46,7 @@ public class Freeze extends Spell {
     public boolean CanAttack(Enemy e, float X, float Y){
         if(e.state == Enemy.State.DEATH || e.state == Enemy.State.DYING)
             return false;
-        float radius = 200;
+        float radius = getRadius();
 
         float dx = (X ) - e.getX();
         float dy = (Y ) - e.getY();

@@ -43,8 +43,14 @@ public class Spell {
     }
 
     public void drawAOE(SpriteBatch batch, float x, float y){
-        if (state == State.PREPARE)
-            batch.draw(circleAOE,x,y);
+        if (state == State.PREPARE) {
+            float radius = getRadius();
+            batch.draw(circleAOE, x - radius, y - radius, radius * 2, radius * 2);
+        }
+    }
+
+    public float getRadius() {
+        return 200;
     }
     public void update(){
         float delta = Gdx.graphics.getDeltaTime();

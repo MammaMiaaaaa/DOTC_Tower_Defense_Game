@@ -239,6 +239,20 @@ HP enemy tampil seperti `100.6653`. Ini noise visual. Sekarang HP tampil sebagai
 
 Exit status 1 berarti error. Sekarang memakai `Gdx.app.exit()` agar lifecycle libGDX dapat cleanup dengan benar.
 
+## 21. Spell targeting memakai pixel layar mentah
+
+Fireball/freeze dulu menghitung target dengan `Gdx.input.getX()/getY()` dan hardcode seperti `928 - y`. Ini hanya kebetulan mendekati benar pada resolusi tertentu dan meleset saat viewport punya letterboxing atau aspect ratio berbeda.
+
+Sekarang koordinat pointer selalu dipetakan dengan:
+
+```java
+viewport.unproject(new Vector2(screenX, screenY))
+```
+
+`circleX/circleY` juga distandardkan sebagai world-space center. AOE digambar dan collision dihitung dari center/radius yang sama, bukan campuran bottom-left texture coordinate dan center coordinate.
+
+Pelajaran: input pixel layar, UI coordinate, dan world coordinate adalah tiga ruang koordinat berbeda. Selalu konversi explicitly melalui viewport/camera.
+
 # Optimasi asset yang dilakukan
 
 ## Menghapus asset yang tidak dipakai
@@ -471,3 +485,15 @@ Yang sudah diverifikasi lokal:
 ```
 
 Gameplay survival berhasil dijalankan setelah refactor final. Screenshot before/after menunjukkan visual utama tetap sama; perbedaan yang terlihat justru perbaikan UI seperti HP integer dan rendering magic/enemy yang benar.
+
+## Evidence runtime
+
+| Survival + integer HP | Pause dialog |
+|---|---|
+| ![Survival validation](assets/validation-survival.jpg) | ![Pause validation](assets/validation-pause.jpg) |
+
+| Fireball AOE centered | Explosion aligned |
+|---|---|
+| ![Fireball AOE validation](assets/validation-fireball-aoe.jpg) | ![Fireball explosion validation](assets/validation-fireball-explosion.jpg) |
+
+Validasi end-to-end terakhir mencakup launch, navigasi menu, survival gameplay, integer enemy HP, arrows spell, fireball targeting/damage, pause/resume, defeat screen, dan scan log tanpa Java exception. Satu coverage yang masih belum sempurna adalah isolasi frame-by-frame death animation karena VM test tidak punya GPU dan software rendering sangat lambat.

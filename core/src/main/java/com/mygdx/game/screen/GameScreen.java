@@ -319,8 +319,7 @@ public class GameScreen implements Screen, InputProcessor {
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                 if (fireball.getCooldown() <= 0F && castle.getMana() >= fireball.getManaCost()) {
                     fireball.setState(Fireball.State.PREPARE);
-                    circleX = x + 1250;
-                    circleY = y - 100;
+                    updateSpellTarget();
                 }
                 return true;
             }
@@ -330,8 +329,7 @@ public class GameScreen implements Screen, InputProcessor {
 //                super.touchDragged(event, x, y, pointer);
                 if (fireball.getCooldown() <= 0 && castle.getMana() >= fireball.getManaCost()) {
                     fireball.setState(Fireball.State.PREPARE);
-                    circleX = x + 1250;
-                    circleY = y - 100;
+                    updateSpellTarget();
                 }
             }
 
@@ -358,8 +356,7 @@ public class GameScreen implements Screen, InputProcessor {
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                 if (freeze.getCooldown() <= 0 && castle.getMana() >= freeze.getManaCost()) {
                     freeze.setState(Spell.State.PREPARE);
-                    circleX = x + 1400;
-                    circleY = y - 100;
+                    updateSpellTarget();
                 }
                 return true;
             }
@@ -369,8 +366,7 @@ public class GameScreen implements Screen, InputProcessor {
 //                super.touchDragged(event, x, y, pointer);
                 if (freeze.getCooldown() <= 0 && castle.getMana() >= freeze.getManaCost()) {
                     freeze.setState(Spell.State.PREPARE);
-                    circleX = x + 1400;
-                    circleY = y - 100;
+                    updateSpellTarget();
                 }
 
             }
@@ -865,8 +861,7 @@ public class GameScreen implements Screen, InputProcessor {
         if (Gdx.input.isTouched()) {
 //            isTouched();
             if (fireball.getState() == Spell.State.PREPARE) {
-                circleX = Gdx.input.getX() - 150;
-                circleY = 928 - Gdx.input.getY();
+                updateSpellTarget();
             }
         } else {
             hero.setState(Hero.State.IDLE);
@@ -934,6 +929,12 @@ public class GameScreen implements Screen, InputProcessor {
 
             if (allEnemyDied) generateNewRound();
         }
+    }
+
+    private void updateSpellTarget() {
+        Vector2 position = viewport.unproject(new Vector2(Gdx.input.getX(), Gdx.input.getY()));
+        circleX = position.x;
+        circleY = position.y;
     }
 
     private void generateNewRound() {

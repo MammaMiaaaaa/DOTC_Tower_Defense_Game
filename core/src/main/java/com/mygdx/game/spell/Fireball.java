@@ -47,7 +47,8 @@ public Fireball() {
         TextureRegion currentFrame = null;
         if (state == State.ACTIVE){
             currentFrame = fireballAnimation.getKeyFrame(stateTime, true);
-            batch.draw(currentFrame,x,y);
+            float radius = getRadius();
+            batch.draw(currentFrame, x - radius, y - radius, radius * 2, radius * 2);
         }
     }
 
@@ -76,7 +77,7 @@ public Fireball() {
     public boolean CanAttack(Enemy e, float X, float Y){
         if(e.state == Enemy.State.DEATH || e.state == Enemy.State.DYING)
             return false;
-        float radius = 200;
+        float radius = getRadius();
 
         float dx = (X ) - e.getX();
         float dy = (Y ) - e.getY();
