@@ -1,5 +1,5 @@
 sourceCompatibility = 1.8
-sourceSets.main.java.srcDirs = [ "src/" ]
+sourceSets.main.java.srcDirs = [ "src/main/java" ]
 sourceSets.main.resources.srcDirs = ["../assets"]
 
 project.ext.mainClassName = "com.mygdx.game.DesktopLauncher"
@@ -12,6 +12,7 @@ task run(dependsOn: classes, type: JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
     standardInput = System.in
     workingDir = project.assetsDir
+    jvmArgs "-Xms32m", "-Xmx256m", "-XX:+UseSerialGC"
     ignoreExitValue = true
 
     if (OperatingSystem.current() == OperatingSystem.MAC_OS) {
@@ -34,7 +35,7 @@ task dist(type: Jar) {
     manifest {
         attributes 'Main-Class': project.mainClassName
     }
-    dependsOn configurations.runtimeClasspath
+    dependsOn configurations.runtimeClasspath, jar, ":core:jar"
     from {
         configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
     }
@@ -43,5 +44,34 @@ task dist(type: Jar) {
 
 
 dist.dependsOn classes
+
+
+def platformDist = { String platformName, List<String> platformExcludes ->
+    return tasks.register("dist${platformName}", Jar) {
+        duplicatesStrategy(DuplicatesStrategy.EXCLUDE)
+        archiveFileName = "dotc-${platformName.toLowerCase()}-1.0.jar"
+        manifest {
+            attributes 'Main-Class': project.mainClassName
+        }
+        dependsOn configurations.runtimeClasspath, jar, ":core:jar"
+        from({
+            configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+        }) {
+            exclude platformExcludes
+        }
+        with jar
+    }
+}
+
+platformDist('LinuxX64', [
+        'windows/**', 'macos/**', 'linux/arm32/**', 'linux/arm64/**',
+        '*.dll', '*.dylib', 'libgdxarm*.so', 'libgdx-freetypearm*.so'
+])
+
+platformDist('WindowsX64', [
+        'linux/**', 'macos/**', 'windows/x86/**',
+        '*.so', '*.dylib', 'gdx.dll', 'gdx-freetype.dll'
+])
+
 
 eclipse.project.name = appName + "-desktop"

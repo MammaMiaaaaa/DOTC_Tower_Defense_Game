@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>DOTC Overhaul Final Report</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #f2f4f7; color: #18202b; font-family: Inter, DejaVu Sans, Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 16mm 16mm 14mm; margin: 0 auto; background: white; overflow: hidden; page-break-after: always; position: relative; }
+  .page:last-child { page-break-after: auto; }
+  .cover { color: white; background: linear-gradient(145deg,#0d1726 0%,#142d38 55%,#1f563f 100%); }
+  .cover .eyebrow, .eyebrow { color: #54c986; text-transform: uppercase; letter-spacing: .16em; font-weight: 800; font-size: 9pt; }
+  .cover h1 { font-size: 35pt; line-height: 1.02; margin: 18mm 0 7mm; letter-spacing: -1.2px; }
+  .cover h1 span { color: #65df9d; }
+  .cover p { color: #d9e6df; font-size: 12.5pt; line-height: 1.55; max-width: 150mm; }
+  .cover .card { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); padding: 6mm; margin-top: 16mm; }
+  .cover .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 12mm; font-size: 9pt; color: #d9e6df; }
+  .cover .meta b { display:block; color:white; font-size:10pt; margin-bottom:1mm; }
+  h2 { font-size: 22pt; line-height: 1.1; margin: 0 0 5mm; letter-spacing: -.5px; }
+  h3 { font-size: 12pt; margin: 5mm 0 2mm; }
+  p { font-size: 9.5pt; line-height: 1.48; margin: 0 0 3mm; }
+  .lead { font-size: 11.5pt; line-height: 1.55; color: #344255; }
+  .muted { color: #687386; }
+  .small { font-size: 8pt; line-height: 1.4; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:5mm; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; }
+  .panel { border:1px solid #dbe1e8; background:#fafbfc; padding:4mm; }
+  .panel.dark { background:#111b28; color:white; border-color:#111b28; }
+  .panel.dark p, .panel.dark .muted { color:#d7e0ea; }
+  .metric { padding:4mm; border-left:4px solid #2ebb74; background:#f2fbf6; }
+  .metric .num { font-size:20pt; font-weight:850; line-height:1; color:#128651; }
+  .metric .label { margin-top:1.5mm; font-size:8pt; color:#526070; }
+  img { max-width: 100%; display:block; }
+  .shot { border:1px solid #cfd6df; background:#111; }
+  .caption { font-size:7.5pt; color:#667386; margin-top:1.4mm; }
+  table { width:100%; border-collapse:collapse; font-size:8.2pt; }
+  th { text-align:left; background:#102235; color:white; padding:2.2mm; font-size:7.5pt; text-transform:uppercase; letter-spacing:.04em; }
+  td { padding:2.2mm; border-bottom:1px solid #e0e5ea; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f9fb; }
+  .ratio { color:#0b8a50; font-weight:800; }
+  .barrow { display:grid; grid-template-columns:42mm 1fr 16mm; align-items:center; gap:3mm; margin:3mm 0; font-size:8pt; }
+  .bartrack { height:8mm; background:#e8edf2; position:relative; }
+  .barfill { height:100%; background:linear-gradient(90deg,#1ebc77,#84dfaa); }
+  .barfill.base { background:#263648; position:absolute; left:0; top:0; width:100%; opacity:.18; }
+  .barlabel { font-weight:800; color:#0b8a50; text-align:right; }
+  .quote { border-left:4px solid #2ebb74; padding:4mm 5mm; background:#f0faf5; font-size:11pt; line-height:1.55; color:#24364a; }
+  code { font-family: DejaVu Sans Mono, monospace; background:#eef2f5; padding:.2mm 1mm; font-size:8pt; }
+  pre { font-family:DejaVu Sans Mono,monospace; white-space:pre-wrap; background:#101a27; color:#d9f2e5; padding:4mm; font-size:7.8pt; line-height:1.45; }
+  ul,ol { margin:2mm 0 3mm 5mm; padding:0; font-size:9pt; line-height:1.48; }
+  li { margin-bottom:1.4mm; }
+  .flow { display:grid; grid-template-columns:1fr 8mm 1fr 8mm 1fr; align-items:center; gap:2mm; margin:5mm 0; }
+  .flow .node { border:1px solid #cbd5df; padding:4mm 2mm; text-align:center; background:#f7fafc; font-size:8.5pt; font-weight:700; min-height:16mm; display:flex; align-items:center; justify-content:center; }
+  .flow .arrow { text-align:center; color:#1eac6b; font-size:16pt; font-weight:900; }
+  .tag { display:inline-block; padding:1mm 2mm; background:#e5f7ed; color:#087443; font-size:7.2pt; font-weight:800; text-transform:uppercase; letter-spacing:.04em; margin-right:1mm; }
+  .footer { position:absolute; left:16mm; right:16mm; bottom:8mm; display:flex; justify-content:space-between; color:#7a8492; font-size:7pt; border-top:1px solid #e3e7ec; padding-top:2mm; }
+  .cover .footer { color:#b9c9c1; border-color:rgba(255,255,255,.16); }
+  .big-number { font-size:31pt; font-weight:900; color:#0c8c52; line-height:1; }
+  .warning { background:#fff8e8; border:1px solid #efd58f; padding:3.5mm; font-size:8.5pt; }
+  .qr { width:34mm; border:1px solid #d6dde5; padding:1mm; background:white; }
+  a { color:#0b7550; text-decoration:none; }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="eyebrow">Final engineering report • 13 Desember 2026</div>
+  <h1>DOTC<br><span>Defense of the Castle</span><br>Overhaul</h1>
+  <p>Bedah ulang end-to-end project tower defense mahasiswa: gameplay dipertahankan, correctness diperbaiki, Genetic Algorithm dirapikan, asset dikompres besar-besaran, packaging dibuat reproducible, dan semua perubahan divalidasi dengan gameplay nyata.</p>
+  <div class="card">
+    <div class="eyebrow">Untuk Mike</div>
+    <p style="font-size:13pt;color:white;margin:2mm 0 0">Masih ingat project tower defense yang dulu kita bikin dari nol? Ini versi bedah totalnya — bukan cuma dirapikan, tapi juga dijelaskan kenapa pola lamanya bermasalah dan bagaimana versi yang benar seharusnya dibuat.</p>
+  </div>
+  <div class="meta">
+    <div><b>Repository</b>MammaMiaaaaa/DOTC_Tower_Defense_Game</div>
+    <div><b>Pull request</b>PR #1 — overhaul correctness, GA, assets, packaging</div>
+    <div><b>Stack</b>Java • libGDX • LWJGL3 • Gradle</div>
+    <div><b>Status</b>Build sukses • gameplay tervalidasi • mergeable</div>
+  </div>
+  <div class="footer"><span>DOTC Overhaul</span><span>01</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">Nostalgia + konteks</div>
+  <h2>Project lama yang ternyata ambisius</h2>
+  <p class="lead">DOTC adalah tower-defense/survival desktop: hero archer menjaga castle dari musuh yang datang di empat lane. Ada 8 stage scripted, survival mode, spell fireball/freeze/arrows, upgrade economy, save data, dan eksperimen Genetic Algorithm untuk membuat musuh berevolusi.</p>
+  <div class="grid2" style="margin-top:6mm">
+    <div><img class="shot" src="assets/validation-menu.jpg"><div class="caption">Main menu setelah overhaul — flow launch tetap utuh.</div></div>
+    <div><img class="shot" src="assets/validation-stage-selection.jpg"><div class="caption">Stage selection dan survival mode berhasil diakses.</div></div>
+  </div>
+  <h3>Kenapa project ini menarik</h3>
+  <p>Untuk codingan mahasiswa, ide risetnya tidak trivial: musuh tidak hanya di-scale manual, tetapi generasi berikutnya dipilih berdasarkan performa musuh sebelumnya melawan player. Enemy yang berhasil maju jauh atau menyerang castle mendapat fitness lebih tinggi.</p>
+  <div class="quote">“Masalahnya bukan idenya. Idenya justru bagus. Masalahnya adalah implementasi cepat yang belum dipagari correctness, resource ownership, testing, dan arsitektur.”</div>
+  <h3>Apa yang dilakukan dalam overhaul</h3>
+  <ul>
+    <li>Menjalankan baseline lama dan mengukur asset, memory, jar, serta gameplay.</li>
+    <li>Memperbaiki bug correctness pada GA, freeze, death state, spell damage, collision, save data, highscore, input koordinat, dan resource lifecycle.</li>
+    <li>Memisahkan logic murni dari UI/rendering agar testable.</li>
+    <li>Mengompres asset tanpa mengubah pengalaman visual utama.</li>
+    <li>Membuat build dan packaging desktop reproducible dari clean build.</li>
+    <li>Mendokumentasikan pola lama vs pola yang benar secara edukatif.</li>
+  </ul>
+  <div class="footer"><span>Konteks project</span><span>02</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">Executive dashboard</div>
+  <h2>Hasil terukur</h2>
+  <div class="grid2">
+    <div class="metric"><div class="num">5.97×</div><div class="label">asset payload lebih kecil<br>31.85MB → 5.34MB</div></div>
+    <div class="metric"><div class="num">2.60×</div><div class="label">sprite texture memory lebih kecil<br>142.48MB → 54.85MB RGBA</div></div>
+    <div class="metric"><div class="num">1.47×</div><div class="label">RSS survival lebih kecil<br>559.34MB → 380.74MB</div></div>
+    <div class="metric"><div class="num">3.28×</div><div class="label">Linux x64 jar lebih kecil<br>37.40MB → 11.40MB</div></div>
+  </div>
+  <h3>Visual perbandingan rasio</h3>
+  <div class="panel">
+    <div class="barrow"><span>Asset payload</span><div class="bartrack"><div class="barfill base"></div><div class="barfill" style="width:16.8%"></div></div><span class="barlabel">5.97×</span></div>
+    <div class="barrow"><span>Sprite memory</span><div class="bartrack"><div class="barfill base"></div><div class="barfill" style="width:38.5%"></div></div><span class="barlabel">2.60×</span></div>
+    <div class="barrow"><span>Survival RSS</span><div class="bartrack"><div class="barfill base"></div><div class="barfill" style="width:68.1%"></div></div><span class="barlabel">1.47×</span></div>
+    <div class="barrow"><span>Linux x64 jar</span><div class="bartrack"><div class="barfill base"></div><div class="barfill" style="width:30.5%"></div></div><span class="barlabel">3.28×</span></div>
+    <div class="caption">Bar gelap adalah baseline; bar hijau adalah ukuran sesudah overhaul, dinormalisasi terhadap baseline.</div>
+  </div>
+  <h3>Tabel lengkap</h3>
+  <table>
+    <tr><th>Metrik</th><th>Before</th><th>After</th><th>Rasio</th></tr>
+    <tr><td>Asset payload</td><td>31,848,489 bytes / 119 files</td><td>5,337,598 bytes / 87 files</td><td class="ratio">5.97×</td></tr>
+    <tr><td>Sprite RGBA memory</td><td>142,483,764 bytes</td><td>54,851,032 bytes</td><td class="ratio">2.60×</td></tr>
+    <tr><td>Survival RSS</td><td>559,340 KiB</td><td>380,740 KiB</td><td class="ratio">1.47×</td></tr>
+    <tr><td>Survival PSS</td><td>489,811 KiB</td><td>311,756 KiB</td><td class="ratio">1.57×</td></tr>
+    <tr><td>Cross-platform jar</td><td>46,413,579 bytes</td><td>20,420,039 bytes</td><td class="ratio">2.27×</td></tr>
+    <tr><td>Linux x64 jar</td><td>37,397,784 bytes</td><td>11,404,244 bytes</td><td class="ratio">3.28×</td></tr>
+  </table>
+  <p class="small muted" style="margin-top:3mm">Runtime diukur di VM Linux x64 tanpa GPU. Angka memory berguna sebagai perbandingan relatif; CPU tidak dilaporkan karena software rendering llvmpipe membuatnya tidak representatif.</p>
+  <div class="footer"><span>Measured results</span><span>03</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">Before / after showcase</div>
+  <h2>Visual tetap sama, correctness terlihat</h2>
+  <p class="lead">Perubahan tidak bertujuan mengubah identity game. Visual utama dipertahankan; yang berubah adalah hal yang seharusnya benar: HP integer, sprite tidak bergeser setelah cropping, asset dimuat lebih cerdas, dan input spell dipetakan ke world coordinate.</p>
+  <img class="shot" src="assets/before-after-gameplay.jpg" style="margin-top:5mm">
+  <div class="caption">Before vs after pada survival mode. Kiri: baseline lama. Kanan: overhaul final.</div>
+  <div class="grid2" style="margin-top:5mm">
+    <div class="panel">
+      <h3>Yang terlihat langsung</h3>
+      <ul>
+        <li>HP enemy tidak lagi decimal seperti <code>100.6653</code>.</li>
+        <li>Hero, castle, lane, enemy, tombol spell, dan upgrade control tetap pada posisi visual wajar.</li>
+        <li>Sprite cropping tidak membuat karakter melompat/bergeser karena offset metadata dipakai saat draw.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Yang tidak terlihat tapi penting</h3>
+      <ul>
+        <li>Save data tidak lagi ikut packaged asset.</li>
+        <li>Spell damage tidak bergantung FPS.</li>
+        <li>Fireball/freeze target memakai viewport-unprojected coordinates.</li>
+        <li>Death state akhirnya benar-benar masuk state <code>DYING</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="warning" style="margin-top:5mm"><b>Catatan jujur:</b> klaim “10x lebih ringan” tidak dipaksakan. Asset memang hampir 6x lebih kecil, tetapi total program punya fixed cost JVM/native/OpenGL/audio. Untuk mendekati 10x harus mengorbankan musik, resolusi sprite, fitur, atau platform support.</div>
+  <div class="footer"><span>Before/after</span><span>04</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">Runtime validation</div>
+  <h2>Game benar-benar dijalankan, bukan cuma compile</h2>
+  <div class="grid2">
+    <div><img class="shot" src="assets/validation-survival.jpg"><div class="caption">Survival gameplay: integer HP, HUD, hero, enemies, lane, upgrade buttons.</div></div>
+    <div><img class="shot" src="assets/validation-pause.jpg"><div class="caption">Pause dialog bekerja; timer/enemy berhenti lalu resume normal.</div></div>
+    <div><img class="shot" src="assets/validation-fireball-aoe.jpg"><div class="caption">AOE fireball centered pada cursor di viewport letterboxed.</div></div>
+    <div><img class="shot" src="assets/validation-fireball-explosion.jpg"><div class="caption">Explosion dan collision aligned; total damage muncul.</div></div>
+  </div>
+  <h3>Checklist validasi</h3>
+  <table>
+    <tr><th>Area</th><th>Hasil</th></tr>
+    <tr><td><code>./gradlew clean build</code></td><td>Sukses, termasuk unit test GA dan metadata sprite.</td></tr>
+    <tr><td>Launch flow</td><td>Loading → menu → stage selection → survival.</td></tr>
+    <tr><td>Arrows spell</td><td>Aktif, projectile terlihat, mana/cooldown berjalan.</td></tr>
+    <tr><td>Fireball targeting</td><td>AOE centered; explosion dan hit collision aligned.</td></tr>
+    <tr><td>Pause/resume</td><td>Dialog muncul/hilang dan gameplay freeze/resume dengan benar.</td></tr>
+    <tr><td>Defeat flow</td><td>Castle kalah → Stage Failed → kembali ke stage selection.</td></tr>
+    <tr><td>Log</td><td>Tidak ada Java exception/stack trace; hanya warning OpenAL environmental.</td></tr>
+  </table>
+  <p class="small muted" style="margin-top:3mm">Coverage yang belum sempurna: frame-by-frame death animation sulit diisolasi di VM tanpa GPU. Kill/death cleanup tidak crash dan gold survival bertambah.</p>
+  <div class="footer"><span>Runtime validation</span><span>05</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">Genetic Algorithm</div>
+  <h2>Riset GA-nya sebenarnya keren</h2>
+  <p class="lead">Genome enemy berisi lima gen positional. Fitness menilai seberapa jauh enemy maju dan berapa damage yang diberikan ke castle. Generasi survival berikutnya berevolusi dari enemy yang paling efektif.</p>
+  <pre>genome = [maxHP, speed, damage, physicalResistance, magicalResistance]
+fitness = (2150 - posisiX) / 2 + 10 × damageKeCastle</pre>
+  <div class="flow">
+    <div class="node">Evaluate<br>fitness enemy</div><div class="arrow">→</div>
+    <div class="node">Roulette select<br>2 parent berbeda</div><div class="arrow">→</div>
+    <div class="node">Uniform crossover<br>+ positional mutation</div>
+  </div>
+  <h3>Masalah versi lama</h3>
+  <table>
+    <tr><th>Masalah</th><th>Kenapa salah</th><th>Perbaikan</th></tr>
+    <tr><td>Swap/shuffle/inversion mutation</td><td>Gen bersifat positional numeric; HP bisa pindah ke slot speed/damage.</td><td>Mutation numeric per index, factor 0.8–1.2, lalu clamp.</td></tr>
+    <tr><td>Inversion loop</td><td>Bound loop reversed sehingga praktis no-op.</td><td>Operator tidak cocok, dihapus.</td></tr>
+    <tr><td><code>setSeed(System.currentTimeMillis())</code> per child</td><td>Child dalam millisecond sama bisa kehilangan diversity.</td><td>Satu <code>Random</code> instance untuk engine.</td></tr>
+    <tr><td>Parent bisa sama</td><td>Crossover tidak menghasilkan recombination nyata.</td><td>Parent kedua dipilih ulang jika sama.</td></tr>
+    <tr><td>Total fitness nol</td><td>Roulette selection bisa invalid/null.</td><td>Fallback uniform random.</td></tr>
+    <tr><td>DNA mutable/shared</td><td>Enemy bisa saling memengaruhi lewat reference yang sama.</td><td><code>EnemyGenome</code> immutable + defensive copy.</td></tr>
+  </table>
+  <h3>Arsitektur baru</h3>
+  <p>Logic GA dipisah ke <code>ga/GeneticAlgorithm.java</code>, <code>ga/EnemyGenome.java</code>, dan <code>ga/EnemyKind.java</code>. Ini membuat GA testable tanpa OpenGL, window, atau game loop.</p>
+  <pre>List&lt;EnemyGenome&gt; parents = extractGenomes(lastRound);
+List&lt;EnemyGenome&gt; children = geneticAlgorithm.evolve(parents, count, 1.05f);</pre>
+  <div class="footer"><span>Genetic Algorithm</span><span>06</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">Hall of fame bug</div>
+  <h2>Bug lama → pola yang benar</h2>
+  <table>
+    <tr><th>Area</th><th>Dulu</th><th>Sekarang / pelajaran</th></tr>
+    <tr><td>Inheritance</td><td><code>Enemy extends Hero</code>, <code>Goblin extends Orc</code></td><td>Semua enemy langsung extends <code>Enemy</code>. Inheritance untuk identity, bukan copy-paste reuse.</td></tr>
+    <tr><td>Constructor</td><td>Constructor parent memanggil method virtual.</td><td>Jangan panggil overridable method dari constructor; subclass init setelah <code>super</code>.</td></tr>
+    <tr><td>Freeze</td><td>Bisa permanen/refresh tiap frame; enemy di castle tetap attack.</td><td>Duration explicit, hit sekali per activation, state frozen dihormati.</td></tr>
+    <tr><td>Death state</td><td><code>DYING</code> ada tapi tidak pernah benar-benar dipakai.</td><td>HP ≤ 0 → <code>DYING</code> → animasi → <code>DEATH</code>.</td></tr>
+    <tr><td>Spell damage</td><td>Area spell hit setiap frame, jadi damage bergantung FPS.</td><td>Satu enemy satu hit per activation via <code>hitEnemies</code>.</td></tr>
+    <tr><td>Collision</td><td>Memakai <code>sqrt</code> untuk circle collision.</td><td>Squared distance: <code>dx²+dy² ≤ r²</code>.</td></tr>
+    <tr><td>Input spell</td><td>Raw pixel + hardcode <code>928-y</code>.</td><td><code>viewport.unproject</code> ke world coordinate.</td></tr>
+    <tr><td>Save data</td><td>Writable file di assets, parsing fragile, <code>System.exit</code> saat error.</td><td><code>~/.dotc</code>, defaults, migration, atomic write.</td></tr>
+    <tr><td>Resource</td><td><code>SpriteBatch</code> per wave, font/stage tidak jelas owner-nya.</td><td>Ownership jelas, dispose screen, batch wave dihapus.</td></tr>
+    <tr><td>Highscore</td><td>Index/perbandingan tidak konsisten.</td><td>Score final dibandingkan dengan highscore stage yang benar.</td></tr>
+    <tr><td>Timer</td><td>Menit rollover reset second ke 0.</td><td><code>second -= 60</code> agar overflow tidak hilang.</td></tr>
+    <tr><td>Arrow cleanup</td><td>Inactive arrow tetap menumpuk di list.</td><td>Inactive arrow dibuang dari collection.</td></tr>
+  </table>
+  <div class="footer"><span>Correctness fixes</span><span>07</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">Architecture refactor</div>
+  <h2>Dari god class ke responsibility yang lebih jelas</h2>
+  <p class="lead"><code>GameScreen</code> lama adalah god class 1541 baris: rendering, input, collision, spell, GA, persistence, UI, audio, upgrade, dan stage definition bercampur. Sekarang belum sempurna, tetapi boundary terbesar sudah dipisah.</p>
+  <h3>Before</h3>
+  <div class="panel dark">
+    <pre style="background:transparent;padding:0;color:white">GameScreen
+├── rendering + camera
+├── input + hero movement
+├── collision + combat
+├── spell logic
+├── survival GA logic
+├── stage definitions
+├── save/highscore
+├── pause/end screen
+└── upgrade buttons</pre>
+  </div>
+  <h3>After</h3>
+  <div class="grid2">
+    <div class="panel"><b>GameScreen</b><p class="small muted">runtime loop, input orchestration, collision, HUD, screen state</p></div>
+    <div class="panel"><b>GeneticAlgorithm</b><p class="small muted">selection, crossover, mutation, bounds, genome evolution</p></div>
+    <div class="panel"><b>StageCatalog</b><p class="small muted">definisi wave/stage yang sebelumnya memenuhi GameScreen</p></div>
+    <div class="panel"><b>SpriteAnimation</b><p class="small muted">draw cropped sprite pada posisi visual original</p></div>
+    <div class="panel"><b>DataHandling</b><p class="small muted">save defaults, migration, atomic write, user-home storage</p></div>
+    <div class="panel"><b>Unit tests</b><p class="small muted">GA behavior + validasi metadata sprite aktual</p></div>
+  </div>
+  <h3>Layout Gradle diperbaiki</h3>
+  <pre>core/src/main/java/...
+core/src/test/java/...
+desktop/src/main/java/...</pre>
+  <p>Ini membuat test tidak lagi bercampur dengan main source dan mengikuti konvensi Gradle standar.</p>
+  <h3>Masih bisa dilanjutkan</h3>
+  <ul>
+    <li>Pisahkan <code>GameScreen</code> lebih jauh menjadi combat/spell/HUD/survival controller.</li>
+    <li>Normalisasi lane menjadi enum end-to-end.</li>
+    <li>Perkenalkan cost/budget balancing untuk GA difficulty.</li>
+  </ul>
+  <div class="footer"><span>Architecture</span><span>08</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">Optimization deep dive</div>
+  <h2>Kenapa bisa jauh lebih ringan</h2>
+  <div class="grid3">
+    <div class="metric"><div class="num">29×</div><div class="label">satu background terbesar<br>7.59MB PNG → 257.9KB JPG</div></div>
+    <div class="metric"><div class="num">61.5%</div><div class="label">reduksi decoded memory sprite<br>setelah crop padding</div></div>
+    <div class="metric"><div class="num">32</div><div class="label">asset file berkurang<br>119 → 87 files</div></div>
+  </div>
+  <h3>Teknik asset</h3>
+  <table>
+    <tr><th>Teknik</th><th>Alasan</th><th>Efek</th></tr>
+    <tr><td>Hapus unused assets</td><td>File tidak direference runtime.</td><td>Payload langsung turun tanpa mengubah game.</td></tr>
+    <tr><td>JPEG untuk background opaque</td><td>PNG menyimpan alpha/detail yang tidak dibutuhkan foto/background.</td><td>Penghematan sangat besar pada background besar.</td></tr>
+    <tr><td>Ogg Vorbis mono</td><td>Music/SFX game ini tidak butuh stereo high bitrate.</td><td>Music total turun signifikan tanpa memotong isi lagu.</td></tr>
+    <tr><td>Lossless crop transparent padding</td><td>Padding tetap memakan disk dan memory RGBA/GPU.</td><td>Sprite memory turun 61.5%.</td></tr>
+    <tr><td>pngquant/zopfli</td><td>Kompresi PNG alpha yang masih diperlukan.</td><td>Disk turun; visual gameplay tetap wajar.</td></tr>
+    <tr><td>Lazy asset loading</td><td>Tidak semua asset harus dimuat saat startup.</td><td>Startup dan memory awal lebih baik.</td></tr>
+  </table>
+  <h3>Packaging</h3>
+  <ul>
+    <li>Dependency hardcoded <code>path/to/lwjgl-openal...</code> dihapus.</li>
+    <li>Google Maven mirror diprioritaskan agar resolution lebih reliable.</li>
+    <li>Task dist explicit depends on <code>jar</code> dan <code>:core:jar</code>, memperbaiki hasil nondeterministic dari clean build.</li>
+    <li><code>distLinuxX64</code> dan <code>distWindowsX64</code> tidak membawa native OS lain.</li>
+  </ul>
+  <pre>./gradlew desktop:dist
+./gradlew desktop:distLinuxX64
+./gradlew desktop:distWindowsX64</pre>
+  <div class="footer"><span>Optimization</span><span>09</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">Final notes</div>
+  <h2>Verdict akhir</h2>
+  <div class="quote">Project ini sekarang bukan sekadar “lebih kecil”. Ia lebih benar secara gameplay, lebih aman secara resource lifecycle, lebih testable, lebih reproducible, dan jauh lebih mudah dijelaskan ke orang lain.</div>
+  <h3>Yang paling penting dipelajari</h3>
+  <ol>
+    <li><b>Optimasi harus diukur.</b> Asset size, decoded memory, RSS, dan distribution jar adalah metrik berbeda.</li>
+    <li><b>Encoding menentukan operator GA.</b> Numeric positional genome butuh numeric positional mutation.</li>
+    <li><b>Inheritance bukan reuse gratis.</b> Pakai composition/helper kalau hanya ingin berbagi behavior.</li>
+    <li><b>Input, UI, dan world coordinate berbeda.</b> Selalu konversi dengan camera/viewport.</li>
+    <li><b>Game logic jangan bergantung FPS.</b> Damage/cooldown/duration harus berbasis delta time atau event explicit.</li>
+    <li><b>Writable user data bukan asset.</b> Save file harus di user home, punya default, migration, dan atomic write.</li>
+    <li><b>Build harus divalidasi dari clean.</b> Incremental build bisa menyembunyikan dependency task yang salah.</li>
+  </ol>
+  <h3>Next step kalau project mau dilanjutkan</h3>
+  <ul>
+    <li>Budget/cost model untuk GA agar difficulty tidak eksponensial tanpa batas.</li>
+    <li>Fitness yang lebih kaya: survival time, damage taken, spell pressure, cost penalty.</li>
+    <li>Pisahkan <code>GameScreen</code> menjadi combat/spell/HUD controller.</li>
+    <li>Texture atlas dan bitmap font pre-generated.</li>
+    <li>Installer/package per OS dengan <code>jpackage</code>.</li>
+  </ul>
+  <h3>Link penting</h3>
+  <div class="panel" style="display:grid;grid-template-columns:38mm 1fr;gap:5mm;align-items:center">
+    <img class="qr" src="assets/pr-qr.png">
+    <div>
+      <p><b>Pull Request:</b><br><a href="https://github.com/MammaMiaaaaa/DOTC_Tower_Defense_Game/pull/1">github.com/MammaMiaaaaa/DOTC_Tower_Defense_Game/pull/1</a></p>
+      <p><b>Dokumen teknis lengkap:</b><br><code>docs/OVERHAUL.md</code> di repository</p>
+      <p><b>Run:</b><br><code>./gradlew desktop:run</code></p>
+    </div>
+  </div>
+  <div class="panel dark" style="margin-top:5mm">
+    <div class="eyebrow">Personal note</div>
+    <p style="font-size:11pt;color:white">Mike, intinya project lama kita masih hidup. Dan sekarang kita bisa lihat dengan jelas: idenya dulu memang keren — cuma sekarang versi engineering-nya akhirnya setara dengan ambisinya.</p>
+  </div>
+  <div class="footer"><span>DOTC Overhaul — end</span><span>10</span></div>
+</section>
+
+</body>
+</html>
