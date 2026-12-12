@@ -112,3 +112,9 @@ Penjelasan lengkap before/after, bug yang diperbaiki, pola lama vs pola yang ben
 ```text
 docs/OVERHAUL.md
 ```
+
+Versi PDF final yang lebih visual untuk dibagikan ada di:
+
+```text
+docs/DOTC-Overhaul-Final-Report.pdf
+```
