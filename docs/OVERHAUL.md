@@ -14,8 +14,8 @@ Gameplay tetap sama: hero archer menjaga castle, musuh datang dari kanan dalam e
 | Estimasi memory sprite sheet RGBA | 142,483,764 bytes | 54,851,032 bytes | **2.60x lebih kecil** |
 | RSS survival mode di VM test | 559,340 KiB | 380,740 KiB | **1.47x lebih kecil** |
 | PSS survival mode di VM test | 489,811 KiB | 311,756 KiB | **1.57x lebih kecil** |
-| Cross-platform fat jar* | 46,413,579 bytes | 20,419,932 bytes | **2.27x lebih kecil** |
-| Linux x64 jar* | 37,397,784 bytes | 11,404,137 bytes | **3.28x lebih kecil** |
+| Cross-platform fat jar* | 46,413,579 bytes | 20,420,039 bytes | **2.27x lebih kecil** |
+| Linux x64 jar* | 37,397,784 bytes | 11,404,244 bytes | **3.28x lebih kecil** |
 
 \* Baseline `desktop:dist` original sebenarnya rusak karena dependency hardcoded `path/to/lwjgl-openal-3.3.1-natives-linux.jar`. Untuk perbandingan jar yang fair, baseline diukur setelah hanya menghapus baris path lokal yang tidak ada itu; asset dan code baseline tetap original.
 
