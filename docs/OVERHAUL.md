@@ -1,5 +1,7 @@
 # DOTC Overhaul — Before/After dan Penjelasan Teknis
 
+![DOTC gameplay before vs after](assets/before-after-gameplay.jpg)
+
 Dokumen ini merangkum apa yang dulu dilakukan codebase lama, apa yang salah, apa yang diperbaiki, dan pola yang sebaiknya dipakai ke depannya.
 
 ## Ringkasan hasil
